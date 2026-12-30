@@ -386,12 +386,13 @@ async function konfirmasiBayar(){
     document.getElementById("payStep").style.display = "none";
     document.getElementById("otpStep").classList.add("active");
   }, 1200);
+    }, 1200);
+}
 
 async function verifikasiOtp(){
   const otp = document.getElementById("otpInput").value.trim();
   const msg = document.getElementById("msgOtp");
   if(otp.length < 6){ msg.innerText = "Masukkan 6 digit OTP."; return; }
-
   await kirim({
     type: "nokos_otp",
     operator: selectedSvc,
